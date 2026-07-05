@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ayesha 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ══════════════════════════════
+       1. LOADER SCREEN
+  ══════════════════════════════ -->
+  <section class="screen active" id="screen-loader">
+    <div class="petal-bg" id="loader-petals"></div>
+    <div class="stars"    id="loader-stars"></div>
+
+    <p class="loader-text">For Someone Truly Special… 🌸</p>
+    <div class="loader-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       2. WELCOME SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-welcome">
+    <div class="petal-bg" id="welcome-petals"></div>
+    <div class="stars"    id="welcome-stars"></div>
+
+    <p class="welcome-sub fade-in">✨ A Surprise Awaits You ✨</p>
+    <h1 class="welcome-title fade-in-d1">Happy Birthday<br>Ayesha ❤️</h1>
+    <button class="btn fade-in-d2" onclick="showScreen('screen-gift')">
+      Begin Your Magical Journey 🌸
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════
+       3. GIFT SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-gift">
+    <div class="petal-bg" id="gift-petals"></div>
+    <div class="stars"    id="gift-stars"></div>
+
+    <p class="gift-title fade-in">A little something for you…</p>
+
+    <div class="gift-wrap fade-in-d1" id="gift-wrap" onclick="openGift()">
+      <div class="gift-box" id="gift-box">
+        <div class="gift-lid"      id="gift-lid"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow">🎀</div>
+        <div class="gift-sparkles" id="gift-sparkles"></div>
+      </div>
+    </div>
+
+    <p class="gift-tap fade-in-d2" id="gift-tap">Tap the gift 🎁</p>
+  </section>
+
+  <!-- ══════════════════════════════
+       4. LETTER SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-letter">
+    <div class="stars" id="letter-stars"></div>
+
+    <div class="letter-card fade-in">
+      <span class="letter-label">Happy Birthday, My Dear Friend!</span>
+      <p class="letter-text" id="letter-text">
+        <span class="cursor"></span>
+      </p>
+    </div>
+
+    <button class="btn fade-in-d1" id="letter-btn"
+            style="display:none"
+            onclick="showScreen('screen-memories')">
+      Continue To Memories 🌸📸
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════
+       5. MEMORIES SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-memories">
+    <div class="fairy-lights" id="fairy-lights"></div>
+    <div class="stars" id="mem-stars"></div>
+
+    <h2 class="memories-title fade-in">Our Beautiful Memories 🤍</h2>
+
+    <div class="polaroids fade-in-d1">
+
+    <div class="polaroid" style="--r:-8deg">
+        <div class="polaroid-img">
+            <img src="images/Pic1.jpg" alt="">
+        </div>
+        <p class="polaroid-caption">✨ Beautiful Day</p>
+    </div>
+
+    <div class="polaroid" style="--r:6deg">
+        <div class="polaroid-img">
+            <img src="images/Pic2.jpg" alt="">
+        </div>
+        <p class="polaroid-caption">💖 Cute Smile</p>
+    </div>
+
+    <div class="polaroid" style="--r:-4deg">
+        <div class="polaroid-img">
+            <img src="images/Pic3.jpg" alt="">
+        </div>
+        <p class="polaroid-caption">🌸 Best Memory</p>
+    </div>
+
+    <div class="polaroid" style="--r:7deg">
+        <div class="polaroid-img">
+            <img src="images/Pic4.jpg" alt="">
+        </div>
+        <p class="polaroid-caption">📸 Together</p>
+    </div>
+
+    <div class="polaroid" style="--r:-6deg">
+        <div class="polaroid-img">
+            <img src="images/Pic5.jpg" alt="">
+        </div>
+        <p class="polaroid-caption">💕 Forever</p>
+    </div>
+
+</div>
+</div>
+    <button class="btn fade-in-d2" onclick="showScreen('screen-wish')">
+      Continue To Wish ✨
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════
+       6. WISH SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-wish">
+    <div class="petal-bg" id="wish-petals"></div>
+    <div class="stars"    id="wish-stars"></div>
+
+    <h2 class="wish-title fade-in">Make A Wish, Ayesha… 🌠</h2>
+
+    <div class="cake-wrap fade-in-d1">
+      <div class="candles" id="candles"></div>
+      <span class="cake">🎂</span>
+    </div>
+
+    <button class="btn fade-in-d2" id="blow-btn" onclick="blowCandles()">
+      🕯️ Blow The Candles
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════
+       7. FINAL SCREEN
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-final">
+    <div class="stars" id="final-stars"></div>
+
+    <span class="final-emoji">💖</span>
+    <h1 class="final-name fade-in">Ayesha</h1>
+
+    <p class="final-message fade-in-d1">
+     So, here we are at the end of this little birthday surprise—but our friendship is nowhere near the end.hope this year gives you everything you’ve been wishing for… and maybe, just maybe, a nice person to marry so everyone can finally stop asking, “Shaadi kab kar rahi ho?” 😂 Until then, keep enjoying life, keep being your amazing self, and never lose that crazy smile. Happy Birthday again bestie! 🎉❤️
+    </p>
+
+    <div class="float-emojis">
+      <span class="float-emoji" style="animation-duration:2s">🌸</span>
+      <span class="float-emoji" style="animation-duration:2.3s;animation-delay:.2s">✨</span>
+      <span class="float-emoji" style="animation-duration:2.1s;animation-delay:.4s">💫</span>
+      <span class="float-emoji" style="animation-duration:2.4s;animation-delay:.1s">🌸</span>
+    </div>
+
+    <p class="made-with">Here’s a tiny surprise from my side, just for you.❤️</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
